@@ -41,7 +41,7 @@ public record GuitarraResponseDTO(
         return List.of();
     }
 
-    private static String tipo(Guitarra guitarra) {
+    static String tipo(Guitarra guitarra) {
         return switch (guitarra) {
             case GuitarraEletrica _ -> "ELETRICA";
             case GuitarraAcustica _ -> "ACUSTICA";

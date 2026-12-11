@@ -5,6 +5,8 @@ import java.util.List;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import org.jboss.logging.Logger;
+
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
@@ -14,6 +16,8 @@ import jakarta.ws.rs.ext.Provider;
 @Provider
 public class ConstraintViolationExceptionMapper implements ExceptionMapper<ConstraintViolationException> {
 
+    private static final Logger LOG = Logger.getLogger(ConstraintViolationExceptionMapper.class);
+
     private static final String TYPE = "/problems/validation-error";
 
     @Context
@@ -21,6 +25,7 @@ public class ConstraintViolationExceptionMapper implements ExceptionMapper<Const
 
     @Override
     public Response toResponse(ConstraintViolationException exception) {
+        LOG.warnf("Requisicao recusada (dados invalidos) em %s [%s]", uriInfo == null ? "?" : uriInfo.getPath(), exception.getClass().getSimpleName());
         List<ViolationDetail> violations = exception.getConstraintViolations().stream()
                 .sorted(Comparator.comparing(violation -> violation.getPropertyPath().toString()))
                 .map(this::toViolationDetail)

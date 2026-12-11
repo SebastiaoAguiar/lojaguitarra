@@ -5,6 +5,9 @@ import br.unitins.lojaguitarra.dto.EstadoResponseDTO;
 import br.unitins.lojaguitarra.model.Estado;
 import br.unitins.lojaguitarra.model.Regiao;
 import br.unitins.lojaguitarra.service.EstadoService;
+import jakarta.annotation.security.RolesAllowed;
+import org.jboss.logging.Logger;
+
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
@@ -19,16 +22,20 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+@RolesAllowed("ADM")
 @Path("/estados")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class EstadoResource {
+
+    private static final Logger LOG = Logger.getLogger(EstadoResource.class);
 
     @Inject
     EstadoService service;
 
     @GET
     public Response listar() {
+        LOG.debugf("Estado: listar");
         return Response.ok(service.findAll().stream()
                 .map(EstadoResponseDTO::fromEntity)
                 .toList()).build();
@@ -37,12 +44,14 @@ public class EstadoResource {
     @GET
     @Path("/{id}")
     public Response buscarPorId(@PathParam("id") Long id) {
+        LOG.debugf("Estado: buscarPorId id=%s", id);
         return Response.ok(EstadoResponseDTO.fromEntity(service.findById(id))).build();
     }
 
     @GET
     @Path("/search")
     public Response buscarPorNome(@QueryParam("nome") String nome) {
+        LOG.debugf("Estado: buscarPorNome nome=%s", nome);
         return Response.ok(service.findByNome(nome).stream()
                 .map(EstadoResponseDTO::fromEntity)
                 .toList()).build();
@@ -50,6 +59,7 @@ public class EstadoResource {
 
     @POST
     public Response inserir(@Valid EstadoDTO dto) {
+        LOG.infof("Estado: inserir");
         Estado estado = new Estado();
         estado.setNome(dto.nome());
         estado.setSigla(dto.sigla());
@@ -62,6 +72,7 @@ public class EstadoResource {
     @PUT
     @Path("/{id}")
     public Response atualizar(@PathParam("id") Long id, @Valid EstadoDTO dto) {
+        LOG.infof("Estado: atualizar id=%s", id);
         Estado estado = new Estado();
         estado.setNome(dto.nome());
         estado.setSigla(dto.sigla());
@@ -73,6 +84,7 @@ public class EstadoResource {
     @DELETE
     @Path("/{id}")
     public Response excluir(@PathParam("id") Long id) {
+        LOG.infof("Estado: excluir id=%s", id);
         service.delete(id);
         return Response.noContent().build();
     }

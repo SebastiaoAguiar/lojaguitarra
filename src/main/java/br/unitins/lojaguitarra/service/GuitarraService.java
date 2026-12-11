@@ -14,4 +14,5 @@ public interface GuitarraService {
     List<Guitarra> findByCor(String cor);
     List<Guitarra> findByPreco(Double min, Double max);
     List<Guitarra> findAll();
+    List<Guitarra> buscarParaVitrine(String nome, String marca, String tipo, Double precoMin, Double precoMax);
 }

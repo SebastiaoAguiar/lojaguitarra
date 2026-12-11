@@ -52,4 +52,21 @@ public class GuitarraServiceImpl implements GuitarraService {
     public List<Guitarra> findAll() {
         return repository.listAll();
     }
+
+    @Override
+    public List<Guitarra> buscarParaVitrine(String nome, String marca, String tipo, Double precoMin, Double precoMax) {
+        List<Guitarra> guitarras = repository.buscarParaVitrine(nome, marca, precoMin, precoMax);
+        if (tipo == null || tipo.isBlank()) {
+            return guitarras;
+        }
+
+        Class<? extends Guitarra> classe = switch (tipo.trim().toUpperCase()) {
+            case "ELETRICA" -> br.unitins.lojaguitarra.model.GuitarraEletrica.class;
+            case "ACUSTICA" -> br.unitins.lojaguitarra.model.GuitarraAcustica.class;
+            case "ELETROACUSTICA" -> br.unitins.lojaguitarra.model.GuitarraEletroacustica.class;
+            default -> throw new jakarta.ws.rs.BadRequestException(
+                    "Tipo invalido. Use ELETRICA, ACUSTICA ou ELETROACUSTICA.");
+        };
+        return guitarras.stream().filter(classe::isInstance).toList();
+    }
 }

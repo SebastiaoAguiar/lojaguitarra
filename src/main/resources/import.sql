@@ -121,3 +121,9 @@ insert into endereco (logradouro, numero, complemento, bairro, cep, id_municipio
 insert into endereco (logradouro, numero, complemento, bairro, cep, id_municipio, id_cliente) values('Avenida JK', '1500', 'Sala 3', 'Plano Diretor Sul', '77015000', 1, 1);
 insert into endereco (logradouro, numero, complemento, bairro, cep, id_municipio, id_cliente) values('Avenida Tocantins', '450', null, 'Setor Central', '77800000', 2, 2);
 insert into endereco (logradouro, numero, complemento, bairro, cep, id_municipio, id_cliente) values('Rua 10', '88', 'Apto 12', 'Setor Oeste', '74110000', 3, 3);
+
+
+-- Usuario ADM inicial (login: admin / senha: admin123, hash bcrypt). Pessoa 4 (Diego) e luthier.
+-- id_perfil: 1 ADM, 2 LUTHIER, 3 CLIENTE
+insert into usuario (login, senha, id_pessoa) values('admin', '$2a$12$mMXsW7t6jOuQmRLX68iQBOJ/mPPbNkVcM9/XyH4DluR5t5S4MLPIK', 4);
+insert into usuario_perfil (id_usuario, id_perfil) values(1, 1);

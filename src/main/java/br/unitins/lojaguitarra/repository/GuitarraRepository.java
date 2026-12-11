@@ -1,5 +1,6 @@
 package br.unitins.lojaguitarra.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import br.unitins.lojaguitarra.model.Guitarra;
@@ -39,5 +40,30 @@ public class GuitarraRepository implements PanacheRepository<Guitarra> {
                 .setParameter("id", idCaptador)
                 .getSingleResult();
         return total > 0;
+    }
+
+    public List<Guitarra> buscarParaVitrine(String nome, String marca, Double precoMin, Double precoMax) {
+        List<String> condicoes = new ArrayList<>();
+        List<Object> parametros = new ArrayList<>();
+
+        if (nome != null && !nome.isBlank()) {
+            parametros.add("%" + nome.trim() + "%");
+            condicoes.add("upper(nome) LIKE upper(?" + parametros.size() + ")");
+        }
+        if (marca != null && !marca.isBlank()) {
+            parametros.add("%" + marca.trim() + "%");
+            condicoes.add("upper(marca.nome) LIKE upper(?" + parametros.size() + ")");
+        }
+        if (precoMin != null) {
+            parametros.add(precoMin);
+            condicoes.add("preco >= ?" + parametros.size());
+        }
+        if (precoMax != null) {
+            parametros.add(precoMax);
+            condicoes.add("preco <= ?" + parametros.size());
+        }
+
+        String query = condicoes.isEmpty() ? "1 = 1" : String.join(" and ", condicoes);
+        return list(query + " order by nome", parametros.toArray());
     }
 }

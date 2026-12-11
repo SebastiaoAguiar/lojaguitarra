@@ -15,4 +15,12 @@ public class PessoaRepository implements PanacheRepository<Pessoa> {
     public boolean existsByCpfAndIdNot(String cpf, Long id) {
         return count("cpf = ?1 and id <> ?2", cpf, id) > 0;
     }
+
+    public boolean existsByEmail(String email) {
+        return count("lower(email) = lower(?1)", email) > 0;
+    }
+
+    public boolean existsByEmailAndIdNot(String email, Long id) {
+        return count("lower(email) = lower(?1) and id <> ?2", email, id) > 0;
+    }
 }

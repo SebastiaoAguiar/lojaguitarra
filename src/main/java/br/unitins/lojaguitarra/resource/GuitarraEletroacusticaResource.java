@@ -7,6 +7,9 @@ import br.unitins.lojaguitarra.model.GuitarraEletroacustica;
 import br.unitins.lojaguitarra.model.TipoCaptacao;
 import br.unitins.lojaguitarra.service.GuitarraEletroacusticaService;
 import br.unitins.lojaguitarra.service.MarcaService;
+import jakarta.annotation.security.RolesAllowed;
+import org.jboss.logging.Logger;
+
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
@@ -21,10 +24,13 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+@RolesAllowed("ADM")
 @Path("/guitarras-eletroacusticas")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class GuitarraEletroacusticaResource {
+
+    private static final Logger LOG = Logger.getLogger(GuitarraEletroacusticaResource.class);
 
     @Inject
     GuitarraEletroacusticaService service;
@@ -34,6 +40,7 @@ public class GuitarraEletroacusticaResource {
 
     @GET
     public Response listar() {
+        LOG.debugf("GuitarraEletroacustica: listar");
         return Response.ok(service.findAll().stream()
                 .map(GuitarraEletroacusticaResponseDTO::fromEntity)
                 .toList()).build();
@@ -42,12 +49,14 @@ public class GuitarraEletroacusticaResource {
     @GET
     @Path("/{id}")
     public Response buscarPorId(@PathParam("id") Long id) {
+        LOG.debugf("GuitarraEletroacustica: buscarPorId id=%s", id);
         return Response.ok(GuitarraEletroacusticaResponseDTO.fromEntity(service.findById(id))).build();
     }
 
     @GET
     @Path("/search")
     public Response buscarPorNome(@QueryParam("nome") String nome) {
+        LOG.debugf("GuitarraEletroacustica: buscarPorNome nome=%s", nome);
         return Response.ok(service.findByNome(nome).stream()
                 .map(GuitarraEletroacusticaResponseDTO::fromEntity)
                 .toList()).build();
@@ -56,12 +65,14 @@ public class GuitarraEletroacusticaResource {
     @GET
     @Path("/nome/{nome}")
     public Response buscarPorNomeNoCaminho(@PathParam("nome") String nome) {
+        LOG.debugf("GuitarraEletroacustica: buscarPorNomeNoCaminho nome=%s", nome);
         return buscarPorNome(nome);
     }
 
     @GET
     @Path("/captacao/{tipoCaptacao}")
     public Response buscarPorTipoCaptacao(@PathParam("tipoCaptacao") TipoCaptacao tipoCaptacao) {
+        LOG.debugf("GuitarraEletroacustica: buscarPorTipoCaptacao tipoCaptacao=%s", tipoCaptacao);
         return Response.ok(service.findByTipoCaptacao(tipoCaptacao).stream()
                 .map(GuitarraEletroacusticaResponseDTO::fromEntity)
                 .toList()).build();
@@ -69,6 +80,7 @@ public class GuitarraEletroacusticaResource {
 
     @POST
     public Response inserir(@Valid GuitarraEletroacusticaDTO dto) {
+        LOG.infof("GuitarraEletroacustica: inserir");
         return Response.status(Response.Status.CREATED)
                 .entity(GuitarraEletroacusticaResponseDTO.fromEntity(service.create(toEntity(dto))))
                 .build();
@@ -77,6 +89,7 @@ public class GuitarraEletroacusticaResource {
     @PUT
     @Path("/{id}")
     public Response atualizar(@PathParam("id") Long id, @Valid GuitarraEletroacusticaDTO dto) {
+        LOG.infof("GuitarraEletroacustica: atualizar id=%s", id);
         service.update(id, toEntity(dto));
         return Response.noContent().build();
     }
@@ -84,6 +97,7 @@ public class GuitarraEletroacusticaResource {
     @DELETE
     @Path("/{id}")
     public Response excluir(@PathParam("id") Long id) {
+        LOG.infof("GuitarraEletroacustica: excluir id=%s", id);
         service.delete(id);
         return Response.noContent().build();
     }

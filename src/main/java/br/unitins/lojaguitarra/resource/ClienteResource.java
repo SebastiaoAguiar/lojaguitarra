@@ -10,6 +10,9 @@ import br.unitins.lojaguitarra.model.Cliente;
 import br.unitins.lojaguitarra.model.Endereco;
 import br.unitins.lojaguitarra.service.ClienteService;
 import br.unitins.lojaguitarra.service.MunicipioService;
+import jakarta.annotation.security.RolesAllowed;
+import org.jboss.logging.Logger;
+
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.Consumes;
@@ -24,10 +27,13 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+@RolesAllowed("ADM")
 @Path("/clientes")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class ClienteResource {
+
+    private static final Logger LOG = Logger.getLogger(ClienteResource.class);
 
     @Inject
     ClienteService service;
@@ -37,6 +43,7 @@ public class ClienteResource {
 
     @GET
     public Response listar() {
+        LOG.debugf("Cliente: listar");
         return Response.ok(service.findAll().stream()
                 .map(ClienteResponseDTO::fromEntity)
                 .toList()).build();
@@ -45,12 +52,14 @@ public class ClienteResource {
     @GET
     @Path("/{id}")
     public Response buscarPorId(@PathParam("id") Long id) {
+        LOG.debugf("Cliente: buscarPorId id=%s", id);
         return Response.ok(ClienteResponseDTO.fromEntity(service.findById(id))).build();
     }
 
     @GET
     @Path("/search")
     public Response buscarPorNome(@QueryParam("nome") String nome) {
+        LOG.debugf("Cliente: buscarPorNome nome=%s", nome);
         return Response.ok(service.findByNome(nome).stream()
                 .map(ClienteResponseDTO::fromEntity)
                 .toList()).build();
@@ -58,6 +67,7 @@ public class ClienteResource {
 
     @POST
     public Response inserir(@Valid ClienteDTO dto) {
+        LOG.infof("Cliente: inserir");
         return Response.status(Response.Status.CREATED)
                 .entity(ClienteResponseDTO.fromEntity(service.create(toEntity(dto))))
                 .build();
@@ -66,6 +76,7 @@ public class ClienteResource {
     @PUT
     @Path("/{id}")
     public Response atualizar(@PathParam("id") Long id, @Valid ClienteDTO dto) {
+        LOG.infof("Cliente: atualizar id=%s", id);
         service.update(id, toEntity(dto));
         return Response.noContent().build();
     }
@@ -73,6 +84,7 @@ public class ClienteResource {
     @DELETE
     @Path("/{id}")
     public Response excluir(@PathParam("id") Long id) {
+        LOG.infof("Cliente: excluir id=%s", id);
         service.delete(id);
         return Response.noContent().build();
     }
