@@ -25,7 +25,7 @@
    .\mvnw.cmd quarkus:dev
    ```
 
-4. Abrir o Swagger: <http://localhost:8080/q/swagger-ui>
+4. Abrir o Swagger: <http://localhost:8080/swagger-ui>
 
 As tabelas e os dados de exemplo são criados automaticamente.
 
@@ -40,5 +40,3 @@ As tabelas e os dados de exemplo são criados automaticamente.
 - Cadastro público de cliente: `POST /auth/cadastro` e `POST /auth/cadastro-completo`.
 - Em produção, informe o caminho da chave privada em `JWT_PRIVATE_KEY_LOCATION`.
 - Recuperação de senha: em `dev` o token aparece no log (nível DEBUG); em prod nunca é registrado.
-
-Explicação detalhada das funcionalidades do e-commerce: `EXPLICACAO_ETAPAS_5_A_9.md`.
